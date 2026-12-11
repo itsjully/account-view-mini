@@ -28,10 +28,17 @@
     return new Date(t.getFullYear(), t.getMonth(), t.getDate());
   }
 
-  function toDate(daysAgo, time) {
-    var d = startOfToday();
-    var parts = time.split(':');
-    d.setDate(d.getDate() - daysAgo);
+  // daysAgo(오늘 기준 N일 전) 또는 monthsAgo + daysOffset(조회 시작일 기준)으로 실제 Date를 만든다.
+  function toDate(tx) {
+    var d;
+    if (tx.monthsAgo != null) {
+      d = monthsAgo(tx.monthsAgo);
+      d.setDate(d.getDate() - (tx.daysOffset || 0));
+    } else {
+      d = startOfToday();
+      d.setDate(d.getDate() - tx.daysAgo);
+    }
+    var parts = tx.time.split(':');
     d.setHours(Number(parts[0]), Number(parts[1]));
     return d;
   }
@@ -50,7 +57,7 @@
   function withBalanceAfter(account) {
     var txs = account.transactions.map(function (tx) {
       return {
-        date: toDate(tx.daysAgo, tx.time),
+        date: toDate(tx),
         description: tx.description,
         type: tx.type,
         amount: tx.amount
@@ -146,8 +153,11 @@
       var tr = document.createElement('tr');
       tr.appendChild(el('td', 'date', formatDateTime(tx.date)));
       tr.appendChild(el('td', 'desc', tx.description));
-      tr.appendChild(el('td', 'num deposit', isDeposit ? formatAmount(tx.amount) : ''));
-      tr.appendChild(el('td', 'num withdrawal', isDeposit ? '' : formatAmount(tx.amount)));
+      tr.appendChild(el('td', 'num deposit col-in', isDeposit ? formatAmount(tx.amount) : ''));
+      tr.appendChild(el('td', 'num withdrawal col-out', isDeposit ? '' : formatAmount(tx.amount)));
+      // 좁은 화면 전용: 입금/출금을 한 열로 합쳐 부호와 색으로 구분
+      tr.appendChild(el('td', 'num col-amount ' + (isDeposit ? 'deposit' : 'withdrawal'),
+        (isDeposit ? '+' : '-') + formatAmount(tx.amount)));
       tr.appendChild(el('td', 'num', formatAmount(tx.balanceAfter)));
       body.appendChild(tr);
     });

@@ -110,6 +110,20 @@ body {
 .tx-table td.deposit { color: var(--deposit); }
 .tx-table td.withdrawal { color: var(--withdrawal); }
 
+/* 입금/출금 합친 열: 기본은 숨김, 거래내역 영역이 좁을 때만 표시 */
+.history { container-type: inline-size; }
+.tx-table .col-amount { display: none; }
+
+@container (max-width: 680px) {
+  .tx-table .col-in,
+  .tx-table .col-out { display: none; }
+  .tx-table .col-amount { display: table-cell; }
+  /* 거래일시·적요는 줄바꿈 허용해서 폭을 줄인다 */
+  .tx-table .date,
+  .tx-table .desc { white-space: normal; }
+  .tx-table th, .tx-table td { padding: 8px 6px; }
+}
+
 .empty {
   margin: 0;
   padding: 40px 0;

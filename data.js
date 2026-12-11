@@ -1,5 +1,7 @@
 // 가상 데이터 (연습용). 실제 계좌번호·개인정보 없음.
 // daysAgo: 오늘로부터 며칠 전 거래인지. 화면에서 오늘 날짜 기준 실제 날짜로 변환한다.
+// monthsAgo + daysOffset: 조회 기간 경계 테스트용. "N개월 전 같은 날"(조회 시작일)에서
+//   daysOffset일 더 이전 날짜. 예) monthsAgo 1, daysOffset 0, time "00:00" = 1개월 조회 시작 시각.
 // balance: 현재 잔액. 거래 후 잔액은 app.js에서 이 값으로부터 거꾸로 계산한다.
 const ACCOUNTS = [
   {
@@ -35,7 +37,32 @@ const ACCOUNTS = [
     "id": "acc-3",
     "productName": "연습 비상금통장",
     "accountNumber": "000-00-000003",
-    "balance": 500000,
+    "balance": 1234568390000,
+    "transactions": [
+      { "daysAgo": 5, "time": "14:00", "description": "대량 입금", "type": "deposit", "amount": 1234567890000 },
+      { "monthsAgo": 1, "daysOffset": 0, "time": "00:00", "description": "경계: 1개월 시작 시각", "type": "deposit",    "amount": 100000 },
+      { "monthsAgo": 1, "daysOffset": 1, "time": "23:59", "description": "경계: 1개월 직전",      "type": "withdrawal", "amount": 50000 },
+      { "monthsAgo": 3, "daysOffset": 0, "time": "00:00", "description": "경계: 3개월 시작 시각", "type": "deposit",    "amount": 200000 },
+      { "monthsAgo": 3, "daysOffset": 1, "time": "23:59", "description": "경계: 3개월 직전",      "type": "deposit",    "amount": 200000 }
+    ]
+  },
+  {
+    "id": "acc-4",
+    "productName": "연습 생활비통장",
+    "accountNumber": "000-00-000004",
+    "balance": 0,
+    "transactions": [
+      { "daysAgo": 3,  "time": "10:20", "description": "카드대금", "type": "withdrawal", "amount": 120000 },
+      { "daysAgo": 10, "time": "09:05", "description": "이체입금", "type": "deposit",    "amount": 120000 },
+      { "daysAgo": 20, "time": "08:30", "description": "자동이체", "type": "withdrawal", "amount": 30000 },
+      { "daysAgo": 22, "time": "17:45", "description": "이체입금", "type": "deposit",    "amount": 30000 }
+    ]
+  },
+  {
+    "id": "acc-5",
+    "productName": "연습 미사용통장",
+    "accountNumber": "000-00-000005",
+    "balance": 10000,
     "transactions": []
   }
 ];
