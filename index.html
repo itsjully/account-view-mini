@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>계좌 조회</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>계좌 조회</h1>
+    <p class="notice">연습용 화면입니다. 모든 데이터는 가상 데이터입니다.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel accounts" aria-labelledby="accounts-title">
+      <h2 id="accounts-title">계좌 목록</h2>
+      <ul id="account-list" class="account-list"></ul>
+    </section>
+
+    <section class="panel history" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">거래내역</h2>
+        <div class="period" role="group" aria-label="조회 기간">
+          <button type="button" class="period-btn" data-months="1">1개월</button>
+          <button type="button" class="period-btn" data-months="3">3개월</button>
+        </div>
+      </div>
+      <p id="selected-account" class="selected-account"></p>
+      <div class="table-wrap">
+        <table id="tx-table" class="tx-table">
+          <thead>
+            <tr>
+              <th scope="col">거래일시</th>
+              <th scope="col">적요</th>
+              <th scope="col" class="num col-in">입금</th>
+              <th scope="col" class="num col-out">출금</th>
+              <th scope="col" class="num col-amount">입금/출금</th>
+              <th scope="col" class="num">거래 후 잔액</th>
+            </tr>
+          </thead>
+          <tbody id="tx-body"></tbody>
+        </table>
+      </div>
+      <p id="tx-empty" class="empty" hidden>거래내역이 없습니다</p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
